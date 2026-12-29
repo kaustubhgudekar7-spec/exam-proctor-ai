@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Exam Proctor AI{% endblock %}
+{% block content %}
+<section class="card filters">
+  <label>Session <select id="fSession"><option value="">All sessions</option></select></label>
+  <label>Event type <select id="fType"><option value="">All types</option>
+    {% for code, title in event_types.items() %}<option value="{{ code }}">{{ title }}</option>{% endfor %}
+  </select></label>
+  <label>From <input type="date" id="fFrom"></label>
+  <label>To <input type="date" id="fTo"></label>
+  <label class="inline"><input type="checkbox" id="fSynthetic" checked> Include synthetic samples</label>
+  <a class="button ghost" id="exportAll">Export filtered CSV</a>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="stats">
+  <div class="card"><small>Sessions</small><strong id="tSessions">-</strong></div>
+  <div class="card"><small>Monitored time</small><strong id="tTime">-</strong></div>
+  <div class="card"><small>Events</small><strong id="tEvents">-</strong></div>
+  <div class="card"><small>Events per minute</small><strong id="tRate">-</strong></div>
+</div>
+<div class="grid two">
+  <section class="card"><h3>Events by type</h3><div class="chart"><canvas id="cType"></canvas><p class="empty">No events for these filters.</p></div></section>
+  <section class="card"><h3>Review status</h3><div class="chart"><canvas id="cReview"></canvas><p class="empty">No events for these filters.</p></div></section>
+  <section class="card"><h3>Timeline (minutes into session)</h3><div class="chart"><canvas id="cTimeline"></canvas><p class="empty">No events for these filters.</p></div></section>
+  <section class="card"><h3>Daily history</h3><div class="chart"><canvas id="cHistory"></canvas><p class="empty">No sessions for these filters.</p></div></section>
+</div>
+<section class="card">
+  <h3>Sessions</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Session</th><th>Label</th><th>Source</th><th>Started</th><th>Duration</th><th>Events</th><th>Per min</th><th>Actions</th></tr></thead>
+    <tbody id="sessionRows"></tbody>
+  </table></div>
+</section>
+<section class="card">
+  <h3>Human review</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Time</th><th>Session</th><th>Event</th><th>Duration</th><th>Confidence</th><th>Status</th><th>Note</th></tr></thead>
+    <tbody id="eventRows"></tbody>
+  </table></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

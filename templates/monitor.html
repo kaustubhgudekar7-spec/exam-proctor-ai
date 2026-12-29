@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Monitor - Exam Proctor AI{% endblock %}
+{% block content %}
+<section class="card" id="setup">
+  <h2>New session</h2>
+  <p class="muted">Sit facing the screen in even light, with your whole face in view.</p>
+  <div class="notice">
+    <strong>Consent notice.</strong> Frames from your camera or chosen video are sent only to this
+    program on your own computer and analysed for faces, head orientation and mobile phones.
+    Frames are not saved. Event type, time, duration and confidence are saved until you delete the session.
+    Events are not proof of cheating. You can stop at any time.
+  </div>
+  <label>Candidate label (optional, do not enter a real name)
+    <input id="label" maxlength="40" placeholder="e.g. Candidate-07"></label>
+  <fieldset>
+    <legend>Source</legend>
+    <label class="inline"><input type="radio" name="mode" value="webcam" checked> Webcam</label>
+    <label class="inline"><input type="radio" name="mode" value="video"> Demo: local video file</label>
+  </fieldset>
+  <label id="fileRow" hidden>Video file (MP4 H.264 or WebM) you have permission to use
+    <input type="file" id="file" accept="video/mp4,video/webm"></label>
+  <label class="inline"><input type="checkbox" id="consent"> I am the person on camera, or everyone shown has agreed to this.</label>
+  <button id="start" type="button" disabled>Start monitoring</button>
+</section>
+
+<div id="error" class="error" role="alert" hidden></div>
+
+<div class="stats">
+  <div class="card"><small>Status</small><strong id="status">Idle</strong></div>
+  <div class="card"><small>Duration</small><strong id="timer">00:00:00</strong></div>
+  <div class="card"><small>Events</small><strong id="count">0</strong></div>
+  <div class="card"><small>Head (approx.)</small><strong id="head">-</strong></div>
+</div>
+
+<div class="grid monitor">
+  <section class="card">
+    <div class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="idle"><strong>Camera preview</strong><span>Start a session to see live detection</span></div>
+      <span class="rec pill"><i class="dot"></i> LIVE</span>
+      <div id="banner" class="banner" role="status" hidden></div>
+      <div id="calibration" class="calibration" hidden>Calibrating, look at the screen
+        <progress id="calibrationBar" max="1" value="0"></progress></div>
+    </div>
+    <div id="indicators" class="chips"></div>
+    <p class="muted" id="perf"></p>
+    <button id="stop" type="button" class="danger" disabled>Stop monitoring</button>
+    <span id="after" hidden>
+      <a class="button" id="pdf">PDF report</a>
+      <a class="button ghost" id="csv">CSV</a>
+      <a class="button ghost" id="review">Review events</a>
+    </span>
+  </section>
+  <section class="card">
+    <h3>Live event feed</h3>
+    <ul id="feed" class="feed"><li class="muted">No events yet.</li></ul>
+    <p class="muted">Head movement and other detections are not proof of cheating. Minimum durations:
+      no face {{ settings.no_face }} s, multiple faces {{ settings.multiple_faces }} s,
+      head away {{ settings.head_away }} s, phone {{ settings.phone_visible }} s.
+      Look at the screen during the first few seconds to calibrate.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/monitor.js') }}"></script>{% endblock %}

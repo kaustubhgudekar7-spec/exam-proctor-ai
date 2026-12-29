@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Exam Proctor AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.400 9-8 11-4.600-2-8-6-8-11V5z"/><circle cx="12" cy="11" r="3"/></svg>
+      <b>Exam Proctor <span>AI</span></b></a>
+    <nav>
+      <a href="/monitor" {% if request.path == '/monitor' %}aria-current="page"{% endif %}>Monitor</a>
+      <a href="/dashboard" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+      <button id="theme" type="button" class="ghost" aria-label="Switch light or dark theme">◐ Theme</button>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Runs locally. Events assist a human proctor and are not proof of cheating.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

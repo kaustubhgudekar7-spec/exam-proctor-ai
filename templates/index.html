@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="pill"><i class="dot"></i> Runs 100% on your computer</span>
+    <h1>Exam monitoring that <em>assists</em> people, not judges them</h1>
+    <p>Flags observable moments during an opt-in exam session, with time and duration, so a human can review them.</p>
+    <p class="actions"><a class="button big" href="/monitor">Start a session →</a>
+      <a class="button ghost big" href="/dashboard">Open dashboard</a></p>
+  </div>
+  <div class="scanner" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <path class="corner" d="M20 55V20h35M145 20h35v35M180 145v35h-35M55 180H20v-35"/>
+      <circle cx="100" cy="85" r="34"/><path d="M45 165c6-34 28-46 55-46s49 12 55 46"/>
+    </svg>
+    <div class="beam"></div>
+  </div>
+</section>
+<h2>How it works</h2>
+<ol class="steps grid three">
+  <li class="card"><b>1</b><h3>Consent</h3><p>Choose your webcam or a demo video and agree before anything starts.</p></li>
+  <li class="card"><b>2</b><h3>Monitor</h3><p>Only conditions that last long enough become events, shown live.</p></li>
+  <li class="card"><b>3</b><h3>Review</h3><p>Filter, dismiss or confirm events, then export a PDF or CSV.</p></li>
+</ol>
+<h2>What it detects</h2>
+<div class="grid five">
+  <div class="card tile no_face"><h3>No face</h3><p>The frame is empty for a few seconds.</p></div>
+  <div class="card tile multiple_faces"><h3>Multiple faces</h3><p>A second person is visible.</p></div>
+  <div class="card tile head_away"><h3>Head turn</h3><p>Sustained turn away, approximated.</p></div>
+  <div class="card tile phone_visible"><h3>Phone</h3><p>A mobile phone is visible.</p></div>
+  <div class="card tile camera_unavailable"><h3>Camera loss</h3><p>Video stops arriving.</p></div>
+</div>
+<p class="notice">No facial recognition, identity matching, emotion inference, gaze tracking or automatic penalties. No video or screenshots are saved.</p>
+{% endblock %}

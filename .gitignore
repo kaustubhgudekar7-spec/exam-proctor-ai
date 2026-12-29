@@ -1,0 +1,37 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data: never commit
+data/
+*.db
+*.sqlite3
+*.log
+*.pdf
+exports/
+
+# Private videos and labels
+*.mp4
+*.webm
+*.avi
+*.mov
+*.mkv
+evaluation/videos/
+evaluation/private/
+evaluation/results/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Model weights (fetched by scripts/download_models.py)
+models/*.onnx
+models/*.pt
+models/*.tflite
+models/*.part
+
+.vscode/

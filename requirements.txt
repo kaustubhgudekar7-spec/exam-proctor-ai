@@ -1,0 +1,11 @@
+# Python 3.11 (64-bit). mediapipe 0.10.21 needs numpy < 2 and bundles the face models.
+# OpenCV comes from opencv-contrib-python: do NOT also install opencv-python.
+Flask==3.1.1
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+jax==0.4.38
+jaxlib==0.4.38
+pandas==2.2.3
+reportlab==4.4.1
+pytest==8.3.5
